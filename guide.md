@@ -68,3 +68,11 @@ and leave hardy ones for a round longer. Send your action first, then say a shor
 - **Squash vine** (Sq, two squares side by side, tender, ripe in round 3) and **peas on a trellis** (Pe, two squares
   one above the other, hardy): each is one plant. Harvesting either square harvests both; if either square is lost to
   the frost, the whole plant is lost. Each square is worth 2.
+
+## Version 6: black frost
+
+Jade's level, from the evening the gardeners first beat hard (32 of 34): `{ "type": "start", "v": 4, "level": "black", "huddle": true, ... }`.
+The shed holds **one greenhouse and one fleece, and no cloches**, and nobody starts carrying anything. So the two covers
+are a gamble, chosen together, and everything else is harvesting. The goal is a little lower than tight's. Fetch a
+cover a round before you need it, and remember a tender plant in col 0 dies at the end of round 1 with nothing yet in hand.
+

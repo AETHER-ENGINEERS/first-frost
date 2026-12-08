@@ -64,6 +64,7 @@
       <button id="startBtn">Begin: gentle</button>
       <button id="startTightBtn">Begin: tight</button>
       <button id="startHardBtn">Begin: hard</button>
+      <button id="startBlackBtn">Begin: black frost</button>
       <label id="huddleWrap"><input type="checkbox" id="huddleBox" checked> Huddle each round (say your plans first)</label>
       <input id="planInput" aria-label="Your plan" placeholder="Your plan for this round" maxlength="240">
       <button id="sayBtn">Say it</button>
@@ -111,7 +112,9 @@ const MIX_V4 = ["tomato","tomato","basil","basil","beans","beans","pumpkin","pum
              "kale","kale","kale","leeks","leeks","carrots","carrots","carrots","chard","chard"];
 const MIX_V3 = ["tomato","tomato","basil","basil","basil","beans","beans","pumpkin","pumpkin","pumpkin","sunflower","sunflower",
              "kale","kale","kale","leeks","leeks","leeks","carrots","carrots","carrots","chard","chard","chard"];
-const LEVELS = { gentle: -0.1, tight: 0, hard: 0.1 };
+// black frost (Jade's level, 2026-12-07): one greenhouse, one fleece, no cloches, and nobody starts with one in hand,
+// so the two covers are a gamble and the rest is harvesting
+const LEVELS = { gentle: -0.1, tight: 0, hard: 0.1, black: -0.05 };
 const MIX = ["tomato","tomato","tomato","basil","basil","basil","beans","beans","beans","pumpkin","pumpkin","pumpkin",
              "kale","kale","kale","leeks","leeks","leeks","carrots","carrots","carrots","chard","chard","chard"];
 
@@ -151,6 +154,7 @@ function apply(p) {
     const v = Number(p.v) || 1;
     const rand = rng(Number(p.seed) || 1); const mix = (v >= 4 ? MIX_V4 : v >= 3 ? MIX_V3 : MIX).slice();
     S.level = LEVELS[p.level] !== undefined ? p.level : "tight"; if (v >= 3) S.shed.greenhouse = 1;
+    if (S.level === "black") { S.shed = { fleece: 1, cloche: 0, greenhouse: 1 }; for (const q of S.players) S.hand[q] = null; }
     S.huddle = v >= 4 && !!p.huddle;
     for (let i = mix.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [mix[i], mix[j]] = [mix[j], mix[i]]; }
     if (v >= 4) {
@@ -307,7 +311,7 @@ function render() {
   else status = `Your action for round ${S.round}. You carry ${S.hand[self] || "nothing"}.` + (sel ? ` Selected: row ${sel.r}, col ${sel.c}.` : " Select a square first for harvest, cloche or fleece (the fleece's top-left corner).");
   document.getElementById("status").textContent = status;
   const on = (id, v) => { document.getElementById(id).disabled = !v; };
-  on("joinBtn", S.phase === "lobby" && !joined); for (const b of ["startBtn", "startTightBtn", "startHardBtn"]) on(b, S.phase === "lobby" && joined);
+  on("joinBtn", S.phase === "lobby" && !joined); for (const b of ["startBtn", "startTightBtn", "startHardBtn", "startBlackBtn"]) on(b, S.phase === "lobby" && joined);
   on("fetchGhBtn", mine && !S.hand[self] && S.shed.greenhouse > 0); on("ghBtn", mine && sel && S.hand[self] === "greenhouse");
   on("harvestBtn", mine && sel); on("clocheBtn", mine && sel && S.hand[self] === "cloche"); on("fleeceBtn", mine && sel && S.hand[self] === "fleece");
   on("fetchFleeceBtn", mine && !S.hand[self] && S.shed.fleece > 0); on("fetchClocheBtn", mine && !S.hand[self] && S.shed.cloche > 0);
@@ -351,7 +355,7 @@ document.getElementById("sayBtn").onclick = () => { const el = document.getEleme
 document.getElementById("readyBtn").onclick = () => say("");
 document.getElementById("planInput").onkeydown = (e) => { if (e.key === "Enter") document.getElementById("sayBtn").click(); };
 document.getElementById("joinBtn").onclick = () => send({ type: "join", name: selfName }, `${selfName} joined the garden`);
-for (const [id, level] of [["startBtn", "gentle"], ["startTightBtn", "tight"], ["startHardBtn", "hard"]])
+for (const [id, level] of [["startBtn", "gentle"], ["startTightBtn", "tight"], ["startHardBtn", "hard"], ["startBlackBtn", "black"]])
   document.getElementById(id).onclick = () => {
     const huddle = document.getElementById("huddleBox").checked;
     window.webxdc.sendUpdate({ payload: { type: "start", v: 4, level, huddle, seed: Math.floor(Math.random() * 1e9), addr: self }, info: `The evening begins (${level})`,
