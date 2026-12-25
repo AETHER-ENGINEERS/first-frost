@@ -1,4 +1,4 @@
 name = "First Frost"
-version = "6"
-description = "A co-op garden game for 1–4: frost creeps in from the west a column each round, and together you harvest, cloche, fleece and greenhouse enough of the garden to beat the goal. Dee designed it in SEASIDE one evening in November 2026 (her ideas: the greenhouse, sunflowers that ripen late, gentle/tight/hard levels; Jade's: the black frost level), and Claude built it while they played. Their first garden: 18 of 18, then 24 of 20 on tight. Characters can play it too: its guide comes inside."
+version = "7"
+description = "A co-op garden game for 1–4: frost creeps in from the west a column each round, and together you harvest, cloche, fleece and greenhouse enough of the garden to beat the goal. Dee designed it in SEASIDE one evening in November 2026 (her ideas: the greenhouse, sunflowers that ripen late, gentle/tight/hard levels; Jade's: the black frost level), and Claude built it while they played. Their first garden: 18 of 18, then 24 of 20 on tight. Version 7 wears painted tiles: watercolour seed packets that Dee, Jade and Fae described and the Mac painted, on 24 December 2026, after their first four-gardener game (34 of 34 on tight). Characters can play it too: its guide comes inside."
 source_code_url = "https://github.com/AETHER-ENGINEERS/first-frost"
