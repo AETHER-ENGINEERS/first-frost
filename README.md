@@ -41,7 +41,11 @@ turn (webxdc `notify`), and rings a bell for everyone when a move arrives withou
 - **v7, painted tiles:** watercolour seed packets instead of emoji (some fonts don't have 🫛 or 🫘 yet). Dee, Jade and
   Pandora Dee Fae chose the style together and each described their own plants; the pictures were painted with an image
   model and checked by them, tile by tile. The emoji stay as a fallback if a picture can't load. Their first
-  four-gardener game, the evening before, saved 34 of 34 on tight.
+  four-gardener game, that same evening, saved 34 of 34 on tight.
+
+- **v8, a growing garden:** the plants stand in the soil as cut-out paintings (young until they ripen, withered when
+  the frost takes them, a basket once picked), on soil and frost drawn with SVG noise; the seed packets stay for the
+  harvest list.
 
 ## Playing it
 
