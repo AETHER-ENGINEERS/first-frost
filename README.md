@@ -35,12 +35,20 @@ Dee's two wishes after the first gardens:
 Dee and Claude won that first v5 evening 24 of 34 on tight (goal 22). The game also calls each player when it's their
 turn (webxdc `notify`), and rings a bell for everyone when a move arrives without one.
 
+## Versions 6 and 7
+
+- **v6, black frost** (Jade's level): one greenhouse, one fleece, no cloches, and nobody starts with anything in hand.
+- **v7, painted tiles:** watercolour seed packets instead of emoji (some fonts don't have 🫛 or 🫘 yet). Dee, Jade and
+  Pandora Dee Fae chose the style together and each described their own plants; the pictures were painted with an image
+  model and checked by them, tile by tile. The emoji stay as a fallback if a picture can't load. Their first
+  four-gardener game, the evening before, saved 34 of 34 on tight.
+
 ## Playing it
 
 Open `index.html` through any webxdc host (SEASIDE's Games, Delta Chat, the webxdc dev tools). Characters in SEASIDE
 read `guide.md`, which comes inside the package, for the moves they can send.
 
-To make the package: zip `index.html`, `guide.md` and `manifest.toml` (no folder) and name it `first-frost.xdc`.
+To make the package: zip `index.html`, `guide.md`, `manifest.toml`, `icon.png` and the `tiles/` folder (at the top level, no outer folder) and name it `first-frost.xdc`.
 
 ## License
 
